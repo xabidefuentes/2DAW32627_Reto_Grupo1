@@ -3,6 +3,7 @@
 @section('ancho', 'contenido-ancho')
 
 @section('contenido')
+    <div class="perfil-banner" aria-hidden="true"></div>
     <section class="perfil-cabecera" aria-labelledby="nombre-perfil">
         <x-avatar :usuario="$perfil" tam="avatar-l" />
         <div style="flex:1;min-width:14rem">
