@@ -51,7 +51,6 @@
     </nav>
 
     <main id="contenido" class="contenido @yield('ancho')" tabindex="-1">
-        @include('partials.avisos')
         @yield('contenido')
     </main>
 

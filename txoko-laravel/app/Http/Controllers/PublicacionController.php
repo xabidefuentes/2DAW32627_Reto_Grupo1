@@ -77,11 +77,16 @@ class PublicacionController extends Controller
         $yo = $request->user();
 
         $ya = DB::table('likes')->where('idUsuario', $yo->idUsuario)->where('idPublicacion', $id);
-        if ($ya->exists()) {
-            $ya->delete();
-        } else {
+        $leGusta = !$ya->exists();
+        if ($leGusta) {
             DB::table('likes')->insert(['idUsuario' => $yo->idUsuario, 'idPublicacion' => $id]);
             Notificacion::crear($publicacion->idUsuario, $yo->idUsuario, 'like', $id);
+        } else {
+            $ya->delete();
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json(['liked' => $leGusta, 'total' => $publicacion->likes()->count()]);
         }
         return back();
     }
