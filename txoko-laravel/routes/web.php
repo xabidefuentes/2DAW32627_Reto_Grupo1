@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\FeedController;
+use App\Http\Controllers\NotificacionController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\PublicacionController;
 use Illuminate\Support\Facades\Route;
@@ -36,5 +37,7 @@ Route::middleware('logueado')->group(function () {
     Route::post('/mensajes/con/{username}', [ChatController::class, 'abrirPrivado'])->name('chat.privado');
     Route::post('/mensajes/grupo', [ChatController::class, 'crearGrupo'])->name('chat.grupo');
     Route::post('/mensajes/{idChat}/enviar', [ChatController::class, 'enviar'])->name('chat.enviar');
+
+    Route::get('/notificaciones', [NotificacionController::class, 'index'])->name('notificaciones');
 
 });
