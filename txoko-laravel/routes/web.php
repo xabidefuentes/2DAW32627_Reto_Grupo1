@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\PublicacionController;
@@ -30,5 +31,10 @@ Route::middleware('logueado')->group(function () {
     Route::post('/p/{id}/like', [PublicacionController::class, 'like'])->name('like');
     Route::post('/p/{id}/comentar', [PublicacionController::class, 'comentar'])->name('comentar');
     Route::delete('/comentarios/{id}', [PublicacionController::class, 'borrarComentario'])->name('comentario.borrar');
+
+    Route::get('/mensajes/{idChat?}', [ChatController::class, 'index'])->whereNumber('idChat')->name('mensajes');
+    Route::post('/mensajes/con/{username}', [ChatController::class, 'abrirPrivado'])->name('chat.privado');
+    Route::post('/mensajes/grupo', [ChatController::class, 'crearGrupo'])->name('chat.grupo');
+    Route::post('/mensajes/{idChat}/enviar', [ChatController::class, 'enviar'])->name('chat.enviar');
 
 });
