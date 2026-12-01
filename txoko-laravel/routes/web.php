@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\FeedController;
@@ -40,4 +41,9 @@ Route::middleware('logueado')->group(function () {
 
     Route::get('/notificaciones', [NotificacionController::class, 'index'])->name('notificaciones');
 
+    Route::middleware('admin')->prefix('admin')->group(function () {
+        Route::get('/', [AdminController::class, 'index'])->name('admin');
+        Route::post('/usuarios/{id}/rol', [AdminController::class, 'cambiarRol'])->name('admin.rol');
+        Route::post('/usuarios/{id}/bloquear', [AdminController::class, 'bloquear'])->name('admin.bloquear');
+    });
 });
