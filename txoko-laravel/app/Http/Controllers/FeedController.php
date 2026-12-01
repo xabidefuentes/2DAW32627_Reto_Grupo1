@@ -20,6 +20,8 @@ class FeedController extends Controller
             ->limit(30)
             ->get();
 
+        $historias = $yo->siguiendo()->withMax('publicaciones', 'fechaPublicacion')->get();
+
         $sugerencias = Usuario::where('confirmado', true)
             ->whereNotIn('idUsuario', $ids)
             ->limit(5)
@@ -38,6 +40,6 @@ class FeedController extends Controller
                 ->where('username', 'like', "%$q%")->limit(10)->get();
         }
 
-        return view('feed', compact('publicaciones', 'sugerencias', 'solicitudes', 'q', 'resultados'));
+        return view('feed', compact('publicaciones', 'historias', 'sugerencias', 'solicitudes', 'q', 'resultados'));
     }
 }
