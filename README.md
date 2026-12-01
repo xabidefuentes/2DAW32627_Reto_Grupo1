@@ -15,21 +15,20 @@ Integrantes: Xabier De Fuentes, David San Martín, Ibai García, Iker Murias.
 1. Arranca Apache y MySQL.
 2. En phpMyAdmin crea la base de datos `txoko` (cotejamiento `utf8mb4_unicode_ci`).
 3. En `txoko-laravel/.env` revisa `DB_USERNAME` y `DB_PASSWORD` (XAMPP: `root` sin contraseña).
-4. En una terminal, dentro de `txoko-laravel`:
+4. En PowerShell, en la carpeta del proyecto (crea la base, las tablas y los usuarios de prueba):
 
 ```powershell
-composer install
-copy .env.example .env      # solo si no tienes .env
-php artisan key:generate
-php artisan migrate --seed
-php artisan storage:link
-php artisan serve
+.\instalar.ps1 -Password "tu_contraseña"
+.\servir.ps1
 ```
+
+Sin contraseña en MySQL (XAMPP por defecto) basta con `.\instalar.ps1`.
 
 Abre http://localhost:8000. Usuarios de prueba (contraseña `txoko1234`):
 `admin@txoko.test` (admin), `ane@txoko.test`, `iker@txoko.test`, `maialen@txoko.test` (cuenta privada), `jon@txoko.test`.
 
-> PHP necesita las extensiones `zip`, `fileinfo`, `mbstring`, `pdo_mysql` y `gd` activadas en `php.ini`.
+> Los scripts activan solo para su ventana las extensiones de PHP que faltan (`zip`, `fileinfo`, `mbstring`, `pdo_mysql`, `gd`).
+> Si usas `php artisan serve` a mano, actívalas antes en `php.ini`.
 
 Al registrarse, el enlace de confirmación sale en pantalla (modo desarrollo) y en `storage/logs/laravel.log`.
 
