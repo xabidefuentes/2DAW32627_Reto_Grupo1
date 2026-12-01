@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto · Catálogo del Rastro</title>
+<link rel="stylesheet" href="../../txoko-laravel/public/css/txoko.css">
+<style>
+.rastro-cab { display:flex; align-items:center; gap:.75rem; padding:.6rem 1rem; background:var(--superficie); border-bottom:1px solid var(--borde); position:sticky; top:0; }
+.rastro-cab .sp { flex:1; }
+.rastro-cab .volver { font-weight:700; text-decoration:none; color:var(--tinta); display:inline-flex; align-items:center; gap:.3rem; min-height:2.75rem; }
+.carrito { position:relative; }
+.carrito .insignia { position:absolute; top:.1rem; right:0; background:var(--rastro); color:#fff; }
+.rastro-pag { max-width:75rem; margin:0 auto; padding:1rem; }
+.rastro-pag h1 { color:var(--rastro); }
+.cuerpo-cat { display:grid; gap:1rem; }
+.filtros .tarjeta { margin:0; }
+.libros { display:grid; grid-template-columns:repeat(2,1fr); gap:.9rem; }
+.libro { background:var(--superficie); border:1px solid var(--borde); border-radius:var(--radio-grande); overflow:hidden; display:flex; flex-direction:column; }
+.portada { aspect-ratio:2/3; display:flex; align-items:flex-end; padding:.8rem; color:#fff; font-weight:800; font-size:1.05rem; line-height:1.1; letter-spacing:-.02em; position:relative; }
+.libro .datos { padding:.7rem .8rem .9rem; display:flex; flex-direction:column; gap:.2rem; flex:1; }
+.libro .titulo { font-weight:700; }
+.libro .autor { font-size:.85rem; color:var(--suave); }
+.libro .precio { font-size:1.15rem; font-weight:800; }
+.estado { display:inline-flex; width:max-content; padding:.05rem .6rem; border-radius:2rem; font-size:.75rem; font-weight:700; background:var(--rastro-claro); color:var(--rastro); }
+.vendido { position:absolute; top:.6rem; left:.6rem; background:#17161c; color:#fff; padding:.1rem .6rem; border-radius:2rem; font-size:.75rem; font-weight:700; }
+.libro .btn { margin-top:.6rem; }
+@media (min-width:768px) { .libros { grid-template-columns:repeat(3,1fr); } .rastro-pag { padding:1.5rem; } }
+@media (min-width:1200px) { .cuerpo-cat { grid-template-columns:15rem 1fr; } .libros { grid-template-columns:repeat(4,1fr); } }
+</style>
+</head>
+<body>
+<header class="rastro-cab">
+  <a class="volver" href="#"><svg class="icono" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg> Volver a Txoko</a>
+  <a class="logo" href="#"><span class="logo-marca">t</span><span class="logo-texto">rastro</span></a>
+  <span class="sp"></span>
+  <a class="btn-icono carrito" href="#" aria-label="Carrito, 2 libros"><svg class="icono" viewBox="0 0 24 24"><path d="M3 4h3l2 12h10l2-8H7"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg><span class="insignia">2</span></a>
+  <span class="avatar avatar-s">AN</span>
+</header>
+<main class="rastro-pag">
+  <h1>El Rastro</h1>
+  <div class="barra-superior"><form style="flex:1"><label class="solo-lectores" for="q">Buscar libros</label><input type="search" id="q" placeholder="Título, autor, editorial o categoría"></form><a class="btn btn-rastro" href="#">Buscar</a></div>
+  <div class="cuerpo-cat">
+    <aside class="filtros" aria-label="Filtros"><div class="tarjeta">
+      <h2>Filtros</h2>
+      <fieldset><legend>Categoría</legend><label class="opcion"><input type="checkbox" checked> Novela</label><label class="opcion"><input type="checkbox"> Arte</label><label class="opcion"><input type="checkbox"> Informática</label></fieldset>
+      <fieldset><legend>Estado</legend><label class="opcion"><input type="radio" name="e" checked> Cualquiera</label><label class="opcion"><input type="radio" name="e"> Como nuevo</label></fieldset>
+    </div></aside>
+    <section aria-label="Resultados">
+      <p class="pequeno">24 libros encontrados</p>
+      <div class="libros">
+        <article class="libro"><div class="portada" style="background:#7c2d12">Obabakoak</div><div class="datos"><span class="estado">Como nuevo</span><span class="titulo">Obabakoak</span><span class="autor">Bernardo Atxaga</span><span class="precio">8,50 €</span><a class="btn btn-rastro btn-pequeno" href="#">Añadir al carrito</a></div></article>
+        <article class="libro"><div class="portada" style="background:#4b2fe0">El camino</div><div class="datos"><span class="estado">Buen estado</span><span class="titulo">El camino</span><span class="autor">Miguel Delibes</span><span class="precio">5,00 €</span><a class="btn btn-secundario btn-pequeno" href="#">Ya está en tu carrito</a></div></article>
+        <article class="libro"><div class="portada" style="background:#3e7c59">Historia del arte</div><div class="datos"><span class="estado">Aceptable</span><span class="titulo">Historia del arte</span><span class="autor">E. H. Gombrich</span><span class="precio">12,00 €</span><a class="btn btn-rastro btn-pequeno" href="#">Añadir al carrito</a></div></article>
+        <article class="libro"><div class="portada" style="background:#24425e"><span class="vendido">Vendido</span>Java para todos</div><div class="datos"><span class="estado">Buen estado</span><span class="titulo">Java para todos</span><span class="autor">Varios autores</span><span class="precio">15,00 €</span><button class="btn btn-secundario btn-pequeno" disabled>Agotado</button></div></article>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
