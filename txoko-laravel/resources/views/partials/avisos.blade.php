@@ -1,15 +1,16 @@
-<div aria-live="polite" role="status">
+<div class="toasts" aria-live="polite" role="status">
     @if (session('ok'))
-        <p class="aviso aviso-ok">✔ Hecho: {{ session('ok') }}</p>
+        <div class="toast toast-ok">
+            <span class="toast-icono" aria-hidden="true">✔</span>
+            <p><span class="solo-lectores">Hecho: </span>{{ session('ok') }}</p>
+            <button type="button" data-cerrar-toast aria-label="Cerrar aviso">✕</button>
+        </div>
+    @endif
+    @if ($errors->any())
+        <div class="toast toast-error" role="alert">
+            <span class="toast-icono" aria-hidden="true">✖</span>
+            <p><span class="solo-lectores">Error: </span>{{ $errors->first() }}@if ($errors->count() > 1) (y {{ $errors->count() - 1 }} más)@endif</p>
+            <button type="button" data-cerrar-toast aria-label="Cerrar aviso">✕</button>
+        </div>
     @endif
 </div>
-@if ($errors->any())
-    <div class="aviso aviso-error" role="alert">
-        <p style="margin:0">✖ Error: revisa los campos.</p>
-        <ul style="margin:0.25rem 0 0">
-            @foreach ($errors->all() as $e)
-                <li>{{ $e }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif

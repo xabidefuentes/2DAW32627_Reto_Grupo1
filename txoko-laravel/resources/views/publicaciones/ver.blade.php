@@ -14,7 +14,7 @@
             @endif
         </div>
 
-        <article class="tarjeta tarjeta-sin-padding detalle-panel">
+        <article class="tarjeta tarjeta-sin-padding detalle-panel" data-publicacion>
             <div class="publicacion-cabecera">
                 <x-avatar :usuario="$p->usuario" />
                 <div style="flex:1">
@@ -38,7 +38,7 @@
                         @endforeach
                     </p>
                 @endif
-                <p class="pequeno">{{ $p->fechaPublicacion->format('d/m/Y H:i') }}</p>
+                <p class="tiempo" title="{{ $p->fechaPublicacion->format('d/m/Y H:i') }}">{{ $p->fechaPublicacion->diffForHumans() }}</p>
             </div>
 
             <h2 class="solo-lectores">Comentarios</h2>
@@ -49,7 +49,7 @@
                         <div class="cuerpo">
                             <a href="{{ route('perfil', $c->usuario->username) }}"><strong>{{ $c->usuario->username }}</strong></a>
                             {{ $c->texto }}
-                            <div class="pequeno">{{ $c->fecha->format('d/m/Y H:i') }}</div>
+                            <div class="tiempo">{{ $c->fecha->diffForHumans() }}</div>
                         </div>
                         @if ($c->idUsuario == $yo->idUsuario || $yo->esAdmin())
                             <form method="POST" action="{{ route('comentario.borrar', $c->idComentario) }}" data-confirmar="¿Eliminar este comentario?">
@@ -65,12 +65,12 @@
 
             <div class="publicacion-acciones">
                 @php($leGusta = $p->leDioLike($yo))
-                <form method="POST" action="{{ route('like', $p->idPublicacion) }}">@csrf
+                <form method="POST" action="{{ route('like', $p->idPublicacion) }}" data-like>@csrf
                     <button class="btn-icono" aria-pressed="{{ $leGusta ? 'true' : 'false' }}" aria-label="Me gusta">
                         <x-icono nombre="corazon" />
                     </button>
                 </form>
-                <strong>{{ $p->likes->count() }} Me gusta</strong>
+                <strong data-likes>{{ $p->likes->count() }} Me gusta</strong>
             </div>
 
             <form class="comentar-linea" method="POST" action="{{ route('comentar', $p->idPublicacion) }}" id="comentar">

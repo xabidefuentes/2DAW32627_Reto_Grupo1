@@ -11,10 +11,12 @@
             <input type="file" id="imagen" name="imagen" accept="image/jpeg,image/png,image/webp" required aria-describedby="ayuda-img">
             <p class="ayuda" id="ayuda-img">JPG, PNG o WebP. Máximo 10 MB.</p>
             @error('imagen')<p class="error">{{ $message }}</p>@enderror
+            <img id="vista-previa" class="vista-previa" alt="Vista previa de la foto elegida" hidden>
         </div>
         <div class="campo">
             <label for="pieFoto">Pie de foto (opcional)</label>
-            <textarea id="pieFoto" name="pieFoto" maxlength="500" aria-describedby="ayuda-pie">{{ old('pieFoto') }}</textarea>
+            <textarea id="pieFoto" name="pieFoto" maxlength="500" data-contador="contador-pie" aria-describedby="ayuda-pie">{{ old('pieFoto') }}</textarea>
+            <p class="contador" id="contador-pie" aria-hidden="true"></p>
             <p class="ayuda" id="ayuda-pie">Describe qué se ve en la foto: ayuda a quien usa lector de pantalla.</p>
         </div>
         <div class="campo">
