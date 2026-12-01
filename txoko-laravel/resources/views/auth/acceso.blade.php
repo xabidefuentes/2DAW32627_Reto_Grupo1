@@ -21,8 +21,6 @@
     </div>
 
     <main id="contenido" class="acceso-form" tabindex="-1">
-        @include('partials.avisos')
-
         <div class="segmentos" role="tablist" aria-label="Acceso">
             <button type="button" role="tab" id="tab-entrar" data-pestana aria-controls="panel-entrar" aria-selected="{{ $registro ? 'false' : 'true' }}">Entrar</button>
             <button type="button" role="tab" id="tab-crear" data-pestana aria-controls="panel-crear" aria-selected="{{ $registro ? 'true' : 'false' }}">Crear cuenta</button>
@@ -39,7 +37,10 @@
                 </div>
                 <div class="campo">
                     <label for="login-password">Contraseña</label>
-                    <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="••••••••" required>
+                    <div class="campo-clave">
+                        <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="••••••••" required>
+                        <button type="button" data-ver-clave="login-password" aria-pressed="false">Mostrar</button>
+                    </div>
                 </div>
                 <button type="submit" class="btn btn-bloque">Entrar</button>
             </form>
@@ -66,7 +67,10 @@
                 </div>
                 <div class="campo {{ $errors->has('password') ? 'campo-error' : '' }}">
                     <label for="reg-password">Contraseña</label>
-                    <input type="password" id="reg-password" name="password" autocomplete="new-password" required aria-describedby="ayuda-pass">
+                    <div class="campo-clave">
+                        <input type="password" id="reg-password" name="password" autocomplete="new-password" required aria-describedby="ayuda-pass">
+                        <button type="button" data-ver-clave="reg-password" aria-pressed="false">Mostrar</button>
+                    </div>
                     <p class="ayuda" id="ayuda-pass">Mínimo 8 caracteres.</p>
                     @error('password')<p class="error">{{ $message }}</p>@enderror
                 </div>
