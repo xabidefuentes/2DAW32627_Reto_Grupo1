@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\FeedController;
+use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\PublicacionController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,6 +14,14 @@ Route::get('/confirmar/{token}', [AuthController::class, 'confirmar'])->name('co
 Route::middleware('logueado')->group(function () {
     Route::get('/', [FeedController::class, 'index'])->name('feed');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/ajustes/perfil', [PerfilController::class, 'editar'])->name('perfil.editar');
+    Route::post('/ajustes/perfil', [PerfilController::class, 'actualizar'])->name('perfil.actualizar');
+    Route::get('/u/{username}', [PerfilController::class, 'mostrar'])->name('perfil');
+    Route::get('/u/{username}/{tipo}', [PerfilController::class, 'lista'])
+        ->where('tipo', 'seguidores|siguiendo')->name('perfil.lista');
+    Route::post('/u/{username}/seguir', [PerfilController::class, 'seguir'])->name('seguir');
+    Route::post('/solicitudes/{idSeguidor}', [PerfilController::class, 'responderSolicitud'])->name('solicitud');
 
     Route::get('/publicar', [PublicacionController::class, 'crear'])->name('publicacion.crear');
     Route::post('/publicar', [PublicacionController::class, 'guardar'])->name('publicacion.guardar');
