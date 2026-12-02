@@ -1,0 +1,19 @@
+# Java / Maven
+target/
+*.class
+
+# Editores
+.idea/
+.vscode/
+nbproject/private/
+nb-configuration.xml
+*.iml
+.classpath
+.project
+.settings/
+
+# Sistema y temporales
+Thumbs.db
+.DS_Store
+*.log
+*.bak

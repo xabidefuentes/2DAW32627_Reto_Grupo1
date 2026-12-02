@@ -10,6 +10,14 @@ Integrantes: Xabier De Fuentes, David San Martín, Ibai García, Iker Murias.
 | `txoko-rastro/` | Segunda mano (Java + Jakarta EE). Esqueleto preparado |
 | `bd/rastro.sql` | Tablas de la segunda mano (modelo E/R de libros) |
 
+Para trabajar en equipo (ramas, tests, Rastro): [TRABAJAR.md](TRABAJAR.md).
+
+## Requisitos
+
+- PHP **8.4.1 o superior** (comprueba con `php -v`; algunas versiones de XAMPP traen una anterior)
+- Composer, Git y MySQL (WAMP o XAMPP)
+- Para el Rastro: JDK 17 o superior, Maven y Tomcat 10.1
+
 ## Poner en marcha la red social (XAMPP o WAMP)
 
 1. Arranca Apache y MySQL.
@@ -27,12 +35,12 @@ Sin contraseña en MySQL (XAMPP por defecto) basta con `.\instalar.ps1`.
 Abre http://localhost:8000. Usuarios de prueba (contraseña `txoko1234`):
 `admin@txoko.test` (admin), `ane@txoko.test`, `iker@txoko.test`, `maialen@txoko.test` (cuenta privada), `jon@txoko.test`.
 
-> Los scripts activan solo para su ventana las extensiones de PHP que faltan (`zip`, `fileinfo`, `mbstring`, `pdo_mysql`, `gd`).
+> Los scripts activan solo para su ventana las extensiones de PHP que faltan (`zip`, `fileinfo`, `mbstring`, `pdo_mysql`, `gd`, `pdo_sqlite`, `sqlite3`).
 > Si usas `php artisan serve` a mano, actívalas antes en `php.ini`.
 
 Al registrarse, el enlace de confirmación sale en pantalla (modo desarrollo) y en `storage/logs/laravel.log`.
 
-Tests: `php artisan test`
+Tests: `.\probar.ps1`
 
 ## Modelo E/R → Laravel
 
