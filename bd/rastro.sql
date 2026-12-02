@@ -5,6 +5,7 @@
 -- porque la tabla USUARIOS la crea Laravel (es la tabla de la Red Social).
 -- =====================================================================
 USE txoko;
+SET NAMES utf8mb4;   -- para que las tildes se guarden bien
 
 CREATE TABLE IF NOT EXISTS categorias (
     idCategoria INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -70,7 +71,7 @@ CREATE TABLE IF NOT EXISTS lineas_pedido (
     FOREIGN KEY (idLibro)  REFERENCES libros (idLibro)
 ) ENGINE=InnoDB;
 
--- Datos de ejemplo
-INSERT INTO categorias (nombre) VALUES ('Novela'), ('Arte'), ('Informática'), ('Infantil');
-INSERT INTO editoriales (nombre) VALUES ('Anagrama'), ('Alfaguara'), ('Anaya');
-INSERT INTO autores (nombre, apellidos) VALUES ('Bernardo', 'Atxaga'), ('Miguel', 'Delibes');
+-- Datos de ejemplo (con id fijo e IGNORE: se puede ejecutar varias veces sin duplicar)
+INSERT IGNORE INTO categorias (idCategoria, nombre) VALUES (1, 'Novela'), (2, 'Arte'), (3, 'Informática'), (4, 'Infantil');
+INSERT IGNORE INTO editoriales (idEditorial, nombre) VALUES (1, 'Anagrama'), (2, 'Alfaguara'), (3, 'Anaya');
+INSERT IGNORE INTO autores (idAutor, nombre, apellidos) VALUES (1, 'Bernardo', 'Atxaga'), (2, 'Miguel', 'Delibes');
