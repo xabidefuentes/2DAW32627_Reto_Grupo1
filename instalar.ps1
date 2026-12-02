@@ -35,15 +35,20 @@ $env = $env -replace '(?m)^DB_PASSWORD=.*', "DB_PASSWORD=$Password"
 Set-Content .env $env -NoNewline
 
 Write-Host "3/6 Instalando dependencias"
-if (-not (Test-Path vendor)) { composer install --no-interaction }
+if (-not (Test-Path vendor\autoload.php)) { composer install --no-interaction }
+if (-not (Test-Path vendor\autoload.php)) { Set-Location $raiz; throw "composer install ha fallado. Revisa la version de PHP (hace falta 8.4.1 o superior)." }
 if (-not (Select-String -Path .env -Pattern '^APP_KEY=base64' -Quiet)) { php artisan key:generate --force }
 
 Write-Host "4/6 Creando tablas de la red social y usuarios de prueba (borra los datos anteriores)"
 php artisan migrate:fresh --seed --force
 
 Write-Host "5/6 Creando tablas del Rastro"
-Get-Content (Join-Path $raiz "bd\rastro.sql") -Raw | & $mysql @auth
-if ($LASTEXITCODE -ne 0) { throw "Error al ejecutar bd\rastro.sql" }
+# Se ejecuta sobre la base elegida y en UTF-8 (por tuberia se perdian las tildes)
+$sql = [IO.File]::ReadAllText((Join-Path $raiz "bd\rastro.sql")) -replace '(?m)^USE\s+\w+;', ''
+$temporal = Join-Path $env:TEMP "txoko-rastro.sql"
+[IO.File]::WriteAllText($temporal, $sql)
+& $mysql @auth --default-character-set=utf8mb4 $BaseDatos -e ("source " + $temporal.Replace('\', '/'))
+if ($LASTEXITCODE -ne 0) { Set-Location $raiz; throw "Error al ejecutar bd\rastro.sql" }
 
 Write-Host "6/6 Enlazando carpeta de imágenes"
 if (-not (Test-Path public\storage)) { php artisan storage:link }

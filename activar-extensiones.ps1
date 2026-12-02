@@ -1,4 +1,4 @@
-﻿$necesarias = "zip", "fileinfo", "mbstring", "pdo_mysql", "gd"
+﻿$necesarias = "zip", "fileinfo", "mbstring", "pdo_mysql", "gd", "pdo_sqlite", "sqlite3"
 $cargadas = php -m 2>$null
 
 if ($necesarias | Where-Object { $cargadas -notcontains $_ }) {
