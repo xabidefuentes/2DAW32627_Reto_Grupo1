@@ -60,6 +60,7 @@ Route::middleware('logueado')->group(function () {
 // --- Xabi ---
 
 // --- Ibai ---
+Route::middleware('logueado')->get('/usuarios/buscar', [CrearController::class, 'buscarUsuarios'])->name('usuarios.buscar');
 
 // --- David ---
 

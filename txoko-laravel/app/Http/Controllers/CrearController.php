@@ -15,6 +15,27 @@ class CrearController extends Controller
         return view('publicaciones.crear');
     }
 
+    public function buscarUsuarios(Request $request)
+    {
+        $termino = trim((string) $request->query('q', ''));
+        if (mb_strlen($termino) < 1) {
+            return response()->json([]);
+        }
+
+        $usuarios = Usuario::where('confirmado', true)
+            ->where('idUsuario', '!=', $request->user()->idUsuario)
+            ->where('username', 'like', '%' . str_replace(['%', '_'], ['\\%', '\\_'], $termino) . '%')
+            ->orderBy('username')
+            ->limit(8)
+            ->get(['idUsuario', 'username', 'fotoPerfil']);
+
+        return response()->json($usuarios->map(fn ($usuario) => [
+            'username' => $usuario->username,
+            'fotoUrl' => $usuario->fotoUrl(),
+            'iniciales' => $usuario->iniciales(),
+        ]));
+    }
+
     public function guardar(Request $request)
     {
         $yo = $request->user();
