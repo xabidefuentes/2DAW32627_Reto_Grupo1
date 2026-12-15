@@ -1,0 +1,77 @@
+/* Estilos propios de El Rastro. Se cargan después de txoko.css (copia de la red social). */
+
+/* Cabecera común */
+.rastro-cab { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: .6rem 1rem; background: var(--superficie); border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 10; }
+.rastro-cab .sp { flex: 1; }
+.rastro-cab .volver { font-weight: 700; text-decoration: none; color: var(--tinta); display: inline-flex; align-items: center; gap: .3rem; min-height: 2.75rem; }
+.rastro-cab .avatar { text-decoration: none; }
+.carrito { position: relative; }
+.carrito .insignia { position: absolute; top: .1rem; right: 0; background: var(--rastro); color: var(--superficie); }
+
+/* Página */
+.rastro-pag { max-width: 75rem; margin: 0 auto; padding: 1rem; }
+.rastro-pag h1 { color: var(--rastro); }
+.rastro-pag h2 { margin-top: 0; }
+.sl { color: var(--suave); }
+.ok { color: var(--ok); font-weight: 700; }
+.estado { display: inline-flex; width: max-content; padding: .05rem .6rem; border-radius: 2rem; font-size: .75rem; font-weight: 700; background: var(--rastro-claro); color: var(--rastro); }
+.nota { background: var(--rastro-claro); border-radius: var(--radio); padding: .8rem 1rem; color: var(--rastro); font-weight: 600; }
+.agotado { opacity: .55; cursor: not-allowed; }
+.agotado:hover { background: var(--superficie); }
+
+/* Portadas */
+.portada { aspect-ratio: 2/3; display: flex; align-items: flex-end; padding: .8rem; color: #fff; font-weight: 800; font-size: 1.05rem; line-height: 1.1; letter-spacing: -.02em; position: relative; background-size: cover; background-position: center; text-decoration: none; }
+a.portada:hover { color: #fff; filter: brightness(1.08); }
+.portada-grande { font-size: 1.3rem; border-radius: var(--radio); max-width: 20rem; }
+.previa { max-width: 11rem; border-radius: var(--radio); }
+.mini { width: 3.5rem; height: 5rem; border-radius: .4rem; flex: none; }
+.mini-tabla { width: 2.4rem; height: 3.4rem; }
+
+/* Catálogo */
+.cuerpo-cat { display: grid; gap: 1rem; align-items: start; }
+.filtros .tarjeta { margin: 0; }
+.libros { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem; }
+.libro { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-grande); overflow: hidden; display: flex; flex-direction: column; }
+.libro .datos { padding: .7rem .8rem .9rem; display: flex; flex-direction: column; gap: .2rem; flex: 1; }
+.libro .titulo { font-weight: 700; color: var(--tinta); text-decoration: none; }
+.libro .autor { font-size: .85rem; color: var(--suave); }
+.libro .precio { font-size: 1.15rem; font-weight: 800; }
+.libro .btn { margin-top: auto; }
+.vendido { position: absolute; top: .6rem; left: .6rem; background: #17161c; color: #fff; padding: .1rem .6rem; border-radius: 2rem; font-size: .75rem; font-weight: 700; }
+
+/* Ficha, carrito, confirmación y venta */
+.dos, .tres { display: grid; gap: 1.5rem; align-items: start; }
+.par { display: grid; gap: 0 1rem; }
+.titulo-ficha { margin: .4rem 0 .2rem; }
+.precio-g { font-size: 2rem; font-weight: 800; }
+.total { font-size: 1.4rem; font-weight: 800; }
+.separados { margin: 1rem 0; }
+.vendedor { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.crece { flex: 1; }
+.fila { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--borde); }
+.fila:last-of-type { border: 0; }
+.art { display: flex; gap: 1rem; align-items: center; flex: 1; }
+.derecha { text-align: right; }
+.tres aside .btn { margin-bottom: .5rem; }
+.pasos { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
+.pasos li { padding: .3rem .9rem; border-radius: 2rem; background: var(--superficie-2); font-weight: 700; font-size: .85rem; }
+.pasos li[aria-current] { background: var(--rastro); color: var(--superficie); }
+
+/* Mi espacio */
+/* position: para que los textos .solo-lectores no ensanchen la página en móvil */
+.tabla-caja { position: relative; }
+.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.tabs a { padding: .4rem 1rem; border-radius: 2rem; background: var(--superficie-2); text-decoration: none; color: var(--tinta); font-weight: 700; }
+.tabs a[aria-current="page"] { background: var(--rastro); color: var(--superficie); }
+
+@media (min-width: 768px) {
+    .rastro-pag { padding: 1.5rem; }
+    .libros { grid-template-columns: repeat(3, 1fr); }
+    .dos { grid-template-columns: 20rem 1fr; gap: 2rem; }
+    .tres { grid-template-columns: 1fr 20rem; }
+    .par { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1200px) {
+    .cuerpo-cat { grid-template-columns: 15rem 1fr; }
+    .libros { grid-template-columns: repeat(4, 1fr); }
+}

@@ -1,0 +1,25 @@
+<%@ page pageEncoding="UTF-8" %>
+<%--
+  DATOS DE EJEMPLO (los mismos de bd/rastro_v2.sql, aproximadamente).
+  Cuando haya DAO y servlets, estas listas las pondrá el servlet en el request
+  y este fichero se borra.
+--%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="libros" scope="request" value="${[
+  {'id':1, 'titulo':'Obabakoak', 'autor':'Bernardo Atxaga', 'editorial':'Anagrama', 'isbn':'978-84-339-0001-0', 'categoria':'Novela',
+   'precio':8.50, 'estado':'Como nuevo', 'color':'#7c2d12', 'vendedor':'ibai', 'vendido':false, 'enCarrito':true,
+   'descripcion':'Sin marcas ni subrayados.'},
+  {'id':2, 'titulo':'El camino', 'autor':'Miguel Delibes', 'editorial':'Alfaguara', 'isbn':'978-84-204-0002-0', 'categoria':'Novela',
+   'precio':5.00, 'estado':'Buen estado', 'color':'#4b2fe0', 'vendedor':'david', 'vendido':false, 'enCarrito':true,
+   'descripcion':'Algo amarillento por el tiempo.'},
+  {'id':3, 'titulo':'Historia del arte', 'autor':'Ernst Gombrich', 'editorial':'Anaya', 'isbn':'978-84-667-0003-0', 'categoria':'Arte',
+   'precio':12.00, 'estado':'Aceptable', 'color':'#3e7c59', 'vendedor':'david', 'vendido':false, 'enCarrito':false,
+   'descripcion':'Cubierta rozada, interior completo.'},
+  {'id':4, 'titulo':'Java para todos', 'autor':'Varios autores', 'editorial':'Anaya', 'isbn':'978-84-415-0004-0', 'categoria':'Informática',
+   'precio':15.00, 'estado':'Buen estado', 'color':'#24425e', 'vendedor':'iker', 'vendido':true, 'enCarrito':false,
+   'descripcion':'Con algunas notas a lápiz.'}
+]}"/>
+<c:set var="carrito" scope="request" value="${libros.stream().filter(l -> l.enCarrito).toList()}"/>
+<c:set var="total" scope="request" value="${carrito.stream().map(l -> l.precio).sum()}"/>
+<c:set var="categorias" scope="request" value="${['Novela', 'Arte', 'Informática', 'Infantil']}"/>
+<c:set var="estados" scope="request" value="${['Como nuevo', 'Buen estado', 'Aceptable']}"/>

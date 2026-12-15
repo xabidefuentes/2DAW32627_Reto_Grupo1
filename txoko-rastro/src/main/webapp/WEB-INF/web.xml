@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.0">
+    <!-- Dirección de la red social (enlaces "Volver a Txoko" y "Ver perfil") -->
+    <context-param>
+        <param-name>txokoUrl</param-name>
+        <param-value>http://localhost:8000/</param-value>
+    </context-param>
+
+    <!-- Usuario de prueba (idUsuario de la tabla usuarios) hasta que se una el inicio de sesión -->
+    <context-param>
+        <param-name>usuarioPrueba</param-name>
+        <param-value>1</param-value>
+    </context-param>
+
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>

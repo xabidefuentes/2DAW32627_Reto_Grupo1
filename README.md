@@ -7,8 +7,8 @@ Integrantes: Xabier De Fuentes, David San Martín, Ibai García, Iker Murias.
 | Carpeta | Qué es |
 |---|---|
 | `txoko-laravel/` | Red social (PHP + Laravel + MySQL) |
-| `txoko-rastro/` | Segunda mano (Java + Jakarta EE). Esqueleto preparado |
-| `bd/rastro.sql` | Tablas de la segunda mano (modelo E/R de libros) |
+| `txoko-rastro/` | Segunda mano (Java + Jakarta EE). Base preparada (pantallas, conexión y estilos por persona) |
+| `bd/rastro.sql` | Tablas y datos de prueba de la segunda mano |
 
 ## Requisitos
 

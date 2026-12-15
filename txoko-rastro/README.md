@@ -3,7 +3,12 @@
 Parte de **Compra y Venta de Segunda Mano** (libros). Vive en otro servidor que la red social,
 pero **comparte la base de datos `txoko`** y debe verse como una sola web.
 
-Esta carpeta es solo el esqueleto: aún no hay código de negocio.
+La parte de Compra tiene ya las pantallas en JSP con **datos de ejemplo** (sin base de datos ni servlets):
+`catalogo.jsp`, `libro.jsp`, `carrito.jsp`, `confirmar.jsp`, `mis-compras.jsp`, `vender.jsp` y `mis-libros.jsp`.
+
+- Cabecera común: `WEB-INF/tags/pagina.tag`. Estilos comunes: `css/rastro.css` (además de `txoko.css`).
+- Datos de ejemplo: `WEB-INF/jspf/datos-ejemplo.jspf` (se borrará cuando haya DAO y servlets).
+- Usan JSTL: Tomcat no la trae, así que va incluida en el WAR (ver `pom.xml`).
 
 ## Estructura (Maven, WAR)
 
@@ -34,10 +39,20 @@ txoko-rastro/
 
 ## Base de datos
 
-Tablas del modelo E/R de segunda mano: `/bd/rastro.sql`
-(ejecutar **después** de `php artisan migrate` en `txoko-laravel`, porque usa la tabla `usuarios`).
+Tablas del Rastro: `bd/rastro.sql` (se ejecuta **después** de crear las tablas de la red social con
+`php artisan migrate`, porque usa la tabla `usuarios`). Borra y recrea las tablas del Rastro con datos de prueba.
 
-Conexión (mismo MySQL de XAMPP/WAMP): `jdbc:mysql://localhost:3306/txoko`
+Conexión: `eus.txoko.Conexion` (MySQL local, usuario `root` sin contraseña). Si el tuyo es distinto,
+define las variables de entorno `RASTRO_DB_URL`, `RASTRO_DB_USER` y `RASTRO_DB_PASS` antes de arrancar Tomcat.
+Usuario de prueba: `eus.txoko.Sesion` (por defecto el usuario 1, se cambia en `web.xml` o con `RASTRO_USUARIO`).
+
+## Cómo trabajar sobre esta base
+
+- Cada uno tiene su hoja de estilos: `css/xabi.css`, `css/ibai.css`, `css/david.css`, `css/iker.css` (ya enlazadas en `pagina.tag`).
+- Los servlets se registran con `@WebServlet("/ruta")`: no hace falta tocar `web.xml`.
+- Modelo en `eus.txoko.modelo` y DAO en `eus.txoko.dao`; un archivo por clase y cada uno los suyos.
+- Mientras una pantalla no tenga servlet usa los datos de ejemplo (`WEB-INF/jspf/datos-ejemplo.jspf`).
+- Comprobar la conexión: abre `/txoko-rastro/estado`.
 
 ## Cosas a resolver entre las dos partes
 
@@ -48,7 +63,7 @@ Conexión (mismo MySQL de XAMPP/WAMP): `jdbc:mysql://localhost:3306/txoko`
 - **Enlace "Volver a Txoko"** y avatar del usuario siempre visibles en la cabecera del Rastro.
 - La dirección del Rastro se configura en Laravel con `RASTRO_URL` en el `.env`.
 
-## Cómo ejecutarlo (cuando haya código)
+## Cómo ejecutarlo
 
-Tomcat 10.1 (o superior, Jakarta EE 10) → `mvn clean package` y copiar `target/txoko-rastro.war`
-a `webapps/`. Se abrirá en `http://localhost:8080/txoko-rastro`.
+`mvn clean package` y copiar `target/txoko-rastro.war` a `webapps/` de Tomcat 10.1 o superior.
+Se abre en `http://localhost:8080/txoko-rastro`.
